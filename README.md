@@ -31,7 +31,7 @@ uv run --extra dev pytest -q
 uv run --extra dev ruff check src tests
 ```
 
-Tests make no network or paid API calls. CI runs the same two commands on `ubuntu-24.04`.
+Tests make no paid API calls; the action-pin check reads public GitHub tags. CI runs the same two commands on `ubuntu-24.04`.
 
 ## Setup for a future run (not approved)
 
