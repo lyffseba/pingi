@@ -1,6 +1,7 @@
 """Repository layout checks: experiment log, versioned configs, CI workflow.
 
-These tests read files only. They make no network or paid API calls.
+These tests read repository files and make no paid API calls.
+The action-pin check also reads public GitHub tags with git ls-remote.
 """
 
 from __future__ import annotations
@@ -111,3 +112,11 @@ def test_pyproject_still_declares_dev_tools() -> None:
     data = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     dev = " ".join(data["project"]["optional-dependencies"]["dev"])
     assert "pytest" in dev and "ruff" in dev
+
+
+def test_docs_describe_network_use_honestly() -> None:
+    """The pin check runs git ls-remote, so no doc may claim the tests run offline."""
+    files = [ROOT / "README.md", ROOT / "EXPERIMENTS.md", *sorted((ROOT / "tests").glob("*.py"))]
+    for path in files:
+        claim = "no " + "network"
+        assert claim not in path.read_text(encoding="utf-8").lower(), path.name
