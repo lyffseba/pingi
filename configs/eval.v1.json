@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "description": "PINGI paired-eval defaults, copied from PingiEvalConfig in src/pingi/eval.py. The recorded evals used temperature 0.0, 25 turns, 4096 tokens (8192 in the high check).",
+  "defaults": {
+    "model_name": "thinkingmachines/Inkling-2-Mini",
+    "compare_with_base": false,
+    "datasets": "terminal-bench-2.0",
+    "sandbox": "docker",
+    "max_tasks": 16,
+    "max_turns": 25,
+    "max_tokens": 4096,
+    "max_trajectory_tokens": 49152,
+    "temperature": 0.0,
+    "concurrency": 4,
+    "sandbox_timeout": 2400,
+    "command_timeout": 120,
+    "grader_timeout": 300,
+    "output_dir": "./artifacts/evals",
+    "thinking_mode": "none",
+    "base_url": null,
+    "checkpoint_path": null,
+    "heldout_file": null
+  },
+  "recorded_protocol": {
+    "thinking_mode": "none",
+    "temperature": 0.0,
+    "max_turns": 25,
+    "max_tokens": 4096,
+    "tools": [
+      "read",
+      "bash",
+      "edit",
+      "write"
+    ],
+    "grader": "Harbor tests/test.sh, pass if reward >= 1"
+  }
+}

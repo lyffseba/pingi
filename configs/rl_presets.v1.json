@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "description": "PINGI RL schedule presets, copied from src/pingi/train_rl.py. Presets are not spending caps.",
+  "model_defaults": {
+    "model_name": "thinkingmachines/Inkling-2-Mini",
+    "lora_rank": 32,
+    "learning_rate": 1e-05,
+    "temperature": 0.8,
+    "max_tokens": 4096,
+    "max_trajectory_tokens": 49152,
+    "thinking_mode": "none",
+    "loss_fn": "importance_sampling",
+    "seed": 42
+  },
+  "presets": {
+    "smoke": {
+      "sandbox": "docker",
+      "datasets": "terminal-bench-2.0",
+      "group_size": 2,
+      "groups_per_batch": 2,
+      "max_turns": 15,
+      "max_steps": 3,
+      "eval_every": 0,
+      "save_every": 3,
+      "sampling_steps_ahead": null
+    },
+    "pilot": {
+      "sandbox": "modal",
+      "datasets": "harness-hub/scale800-harbor,harness-hub/termgrade-train-harbor",
+      "group_size": 4,
+      "groups_per_batch": 8,
+      "max_turns": 25,
+      "max_steps": 20,
+      "eval_every": 5,
+      "save_every": 5,
+      "sampling_steps_ahead": null
+    },
+    "mvp": {
+      "sandbox": "modal",
+      "datasets": "harness-hub/scale800-harbor,harness-hub/termgrade-train-harbor",
+      "group_size": 4,
+      "groups_per_batch": 8,
+      "max_turns": 25,
+      "max_steps": 50,
+      "eval_every": 10,
+      "save_every": 10,
+      "sampling_steps_ahead": 2
+    },
+    "full": {
+      "sandbox": "modal",
+      "datasets": "harness-hub/scale800-harbor,harness-hub/termgrade-train-harbor",
+      "group_size": 4,
+      "groups_per_batch": 8,
+      "max_turns": 25,
+      "max_steps": 160,
+      "eval_every": 10,
+      "save_every": 10,
+      "sampling_steps_ahead": 2
+    }
+  },
+  "custom_defaults": {
+    "sandbox": "modal",
+    "datasets": "terminal-bench-2.0",
+    "group_size": 4,
+    "groups_per_batch": 8,
+    "max_turns": 25,
+    "max_steps": 160,
+    "eval_every": 10,
+    "save_every": 10,
+    "sampling_steps_ahead": 2
+  }
+}
