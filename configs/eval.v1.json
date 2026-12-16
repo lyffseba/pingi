@@ -15,7 +15,11 @@
     "sandbox_timeout": 2400,
     "command_timeout": 120,
     "grader_timeout": 300,
-    "output_dir": "./artifacts/evals"
+    "output_dir": "./artifacts/evals",
+    "thinking_mode": "none",
+    "base_url": null,
+    "checkpoint_path": null,
+    "heldout_file": null
   },
   "recorded_protocol": {
     "thinking_mode": "none",

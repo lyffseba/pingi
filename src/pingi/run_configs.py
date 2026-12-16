@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+# Only works from a source checkout: an installed package has no configs/ two levels up.
 CONFIG_DIR = Path(__file__).resolve().parents[2] / "configs"
 
 
